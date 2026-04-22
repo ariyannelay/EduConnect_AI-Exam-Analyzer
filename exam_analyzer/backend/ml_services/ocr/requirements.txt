@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+# OCR Module — Requirements
+# Install with:  pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────
+
+# Core image processing
+opencv-python>=4.8
+Pillow>=10.0
+numpy>=1.24
+
+# ── OCR Engines (install at least ONE) ──────────────────────
+
+# Option A — EasyOCR (recommended, handles printed + handwritten)
+easyocr>=1.7
+
+# Option B — Tesseract wrapper (also install Tesseract binary)
+# https://github.com/tesseract-ocr/tesseract
+pytesseract>=0.3.10
+
+# Option C — HuggingFace TrOCR (best handwriting accuracy, needs GPU for speed)
+transformers>=4.40
+torch>=2.2            # CPU version; for GPU: follow https://pytorch.org
+torchvision>=0.17
+
+# ── PDF support ──────────────────────────────────────────────
+# Requires Poppler binary:
+#   Windows: https://github.com/oschwartz10612/poppler-windows/releases
+#   Linux  : sudo apt install poppler-utils
+#   macOS  : brew install poppler
+pdf2image>=1.17

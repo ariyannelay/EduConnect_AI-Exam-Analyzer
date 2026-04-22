@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Exam Analyzer & AI Study Mentor for Bangladesh HSC and University students. Analyze results, detect weak topics, generate study routines.">
+  <title>Smart Exam Analyzer 🇧🇩 | AI Study Mentor</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+
+<!-- ════════════ TOAST CONTAINER ════════════ -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ════════════ AUTH SCREEN ════════════ -->
+<div class="auth-container" id="authContainer">
+  <div class="auth-bg-orb orb-1"></div>
+  <div class="auth-bg-orb orb-2"></div>
+  <div class="auth-bg-orb orb-3"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">🎓</div>
+      <h1>Smart Exam Analyzer</h1>
+      <p>AI Study Mentor for Bangladesh 🇧🇩</p>
+    </div>
+
+    <!-- Auth Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Student</button>
+      <button class="auth-tab" id="registerTab">Register</button>
+      <button class="auth-tab" id="teacherTab">Teacher</button>
+    </div>
+
+    <!-- Student Login Form -->
+    <form class="auth-form active" id="loginForm">
+      <div style="background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 20px; text-align: center;">
+        <div style="color: var(--emerald); font-weight: 700; font-size: 1.1rem;">🎒 Student Access</div>
+        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Log in to view results and AI Study Plan</div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Student Login →</button>
+    </form>
+
+    <!-- Teacher Login Form -->
+    <form class="auth-form" id="teacherForm">
+      <div style="background: rgba(247, 183, 49, 0.1); border: 1px solid rgba(247, 183, 49, 0.3); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 20px; text-align: center;">
+        <div style="color: var(--gold); font-weight: 700; font-size: 1.1rem;">👨‍🏫 Teacher Portal</div>
+        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Log in to upload marks and manage students</div>
+      </div>
+      <div class="form-group">
+        <label>Teacher Email</label>
+        <input type="email" id="teacherEmail" placeholder="teacher@school.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="teacherPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="background:var(--gradient-gold); color:#000;">Teacher Login →</button>
+      <div style="text-align:center; padding-top:10px; font-size:0.8rem; color:var(--text-muted);">
+        Demo: admin@smartacademy.bd / admin123
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form" id="registerForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="আপনার নাম" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="••••••••" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Board / Level</label>
+          <select id="regBoard" required>
+            <option value="">Select Board / Level</option>
+            <optgroup label="HSC / Alim Boards">
+              <option value="Dhaka">Dhaka</option>
+              <option value="Rajshahi">Rajshahi</option>
+              <option value="Chittagong">Chittagong</option>
+              <option value="Comilla">Comilla</option>
+              <option value="Jessore">Jessore</option>
+              <option value="Sylhet">Sylhet</option>
+              <option value="Dinajpur">Dinajpur</option>
+              <option value="Barishal">Barishal</option>
+              <option value="Mymensingh">Mymensingh</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="Technical">Technical</option>
+            </optgroup>
+            <optgroup label="University Level">
+              <option value="National University">National University</option>
+              <option value="Public University">Public University</option>
+              <option value="Private University">Private University</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Group / Dept</label>
+          <select id="regGroup" required>
+            <option value="">Select Group / Dept</option>
+            <optgroup label="School / College">
+              <option value="science">Science</option>
+              <option value="commerce">Commerce</option>
+              <option value="arts">Arts</option>
+            </optgroup>
+            <optgroup label="University Departments">
+              <option value="cse">CSE / Computer Science</option>
+              <option value="swe">SWE / Software Engineering</option>
+              <option value="eee">EEE / Electrical Engineering</option>
+              <option value="bba">BBA / Business Studies</option>
+              <option value="arts_law">Arts / Law</option>
+              <option value="economics">Economics</option>
+              <option value="english">English / Humanities</option>
+              <option value="medical">Medical / Health</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Institution (Optional)</label>
+        <input type="text" id="regInstitution" placeholder="College / University name">
+      </div>
+      <button type="submit" class="btn btn-primary">Create Account 🚀</button>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════ MAIN APP LAYOUT ════════════ -->
+<div class="app-layout" id="appLayout">
+  
+  <!-- ──── Sidebar ──── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <h2>Exam Analyzer</h2>
+          <small>AI Study Mentor 🇧🇩</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title teacher-nav" style="display:none">Teacher Portal</div>
+      <div class="nav-item teacher-nav" data-section="teacher" style="display:none">
+        <span class="nav-icon">👨‍🏫</span>
+        <span>Upload Marks</span>
+      </div>
+
+      <div class="nav-section-title student-nav">Main</div>
+      <div class="nav-item active student-nav" data-section="dashboard">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item student-nav" data-section="analyzer">
+        <span class="nav-icon">📝</span>
+        <span>Result Analyzer</span>
+      </div>
+      <div class="nav-item student-nav" data-section="weakTopics">
+        <span class="nav-icon">🎯</span>
+        <span>Weak Topics</span>
+        <span class="nav-badge" id="weakBadge" style="display:none">0</span>
+      </div>
+
+      <div class="nav-section-title student-nav">AI Tools</div>
+      <div class="nav-item student-nav" data-section="routine">
+        <span class="nav-icon">📅</span>
+        <span>Study Planner</span>
+      </div>
+      <div class="nav-item student-nav" data-section="priority">
+        <span class="nav-icon">⏰</span>
+        <span>Exam Priority</span>
+      </div>
+      <div class="nav-item student-nav" data-section="memory">
+        <span class="nav-icon">🧠</span>
+        <span>Memory Lab</span>
+      </div>
+
+      <div class="nav-section-title student-nav">Gemini AI</div>
+      <div class="nav-item student-nav" data-section="aiAnalyzer">
+        <span class="nav-icon">🤖</span>
+        <span>AI Analyzer</span>
+        <span class="nav-badge" style="background:var(--sapphire);">NEW</span>
+      </div>
+      <div class="nav-item student-nav" data-section="mockExam">
+        <span class="nav-icon">📋</span>
+        <span>Mock Exam</span>
+        <span class="nav-badge" style="background:var(--sapphire);">NEW</span>
+      </div>
+
+      <div class="nav-section-title">System</div>
+      <div class="nav-item" data-section="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" onclick="App.logout()">
+        <div class="user-avatar" id="userAvatar">S</div>
+        <div class="user-details">
+          <div class="name" id="userName">Student</div>
+          <div class="role" id="userRole">Dashboard</div>
+        </div>
+        <span style="font-size: 1rem; color: var(--text-muted);">🚪</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ──── Main Content ──── -->
+  <main class="main-content">
+    <header class="content-header">
+      <div class="flex gap-3" style="align-items: center;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <h1 id="headerTitle">📊 Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Welcome, <span id="welcomeName">Student</span> 👋</span>
+      </div>
+    </header>
+
+    <div class="content-body">
+
+      <!-- ═══════ TEACHER PORTAL ═══════ -->
+      <div class="page-section" id="section-teacher">
+        <div class="glass-card">
+          <div class="card-title">👨‍🏫 Teacher Portal — Upload Marks</div>
+          <div class="card-subtitle">Select a student and enter their marks for a specific exam</div>
+          
+          <div class="exam-form" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+            <div class="form-group">
+              <label>Select Student</label>
+              <select id="teacherStudentSelect" onchange="Teacher.loadStudentSubjects()">
+                <option value="">-- Choose a student --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Exam Name</label>
+              <input type="text" id="teacherExamName" placeholder="e.g. Midterm Spring 2026">
+            </div>
+          </div>
+
+          <div class="subject-input-grid" id="teacherSubjectGrid">
+            <div class="empty-state" style="grid-column: 1 / -1; padding: 20px;">
+              <p>Please select a student to load their subjects.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button class="btn btn-primary" style="width: auto; padding: 12px 32px;" onclick="Teacher.saveMarks()">
+              💾 Upload Marks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ DASHBOARD ═══════ -->
+      <div class="page-section active" id="section-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card emerald">
+            <div class="stat-header">
+              <div class="stat-icon">📈</div>
+              <div class="stat-label">Current GPA</div>
+            </div>
+            <div class="stat-value" id="dashGPA">0.00</div>
+            <div class="stat-sub">Bangladesh Grading System</div>
+          </div>
+          <div class="stat-card coral">
+            <div class="stat-header">
+              <div class="stat-icon">⚠️</div>
+              <div class="stat-label">Weak Subjects</div>
+            </div>
+            <div class="stat-value" id="dashWeakCount">0</div>
+            <div class="stat-sub">Below 60% marks</div>
+          </div>
+          <div class="stat-card sapphire">
+            <div class="stat-header">
+              <div class="stat-icon">📝</div>
+              <div class="stat-label">Exams Taken</div>
+            </div>
+            <div class="stat-value" id="dashExamCount">0</div>
+            <div class="stat-sub">Results recorded</div>
+          </div>
+          <div class="stat-card gold">
+            <div class="stat-header">
+              <div class="stat-icon">⏰</div>
+              <div class="stat-label">Next Exam</div>
+            </div>
+            <div class="stat-value" id="dashNextExam">—</div>
+            <div class="stat-sub" id="dashNextExamName">No exams scheduled</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="glass-card">
+            <div class="card-title">🎯 Quick Actions</div>
+            <div class="card-subtitle">Get started with these shortcuts</div>
+            <div style="display: grid; gap: 10px;">
+              <button class="btn btn-secondary" onclick="App.navigate('analyzer')" style="justify-content: flex-start;">
+                📝 Enter Exam Results
+              </button>
+              <button class="btn btn-secondary" onclick="App.navigate('routine')" style="justify-content: flex-start;">
+                📅 Generate Study Routine
+              </button>
+              <button class="btn btn-secondary" onclick="App.navigate('priority')" style="justify-content: flex-start;">
+                ⏰ Add Exam Dates
+              </button>
+              <button class="btn btn-secondary" onclick="App.navigate('memory')" style="justify-content: flex-start;">
+                🧠 Explore Memory Techniques
+              </button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-title">💡 Study Tips</div>
+            <div class="card-subtitle">AI-powered daily suggestions</div>
+            <div style="display: grid; gap: 12px; margin-top: 8px;">
+              <div style="display: flex; gap: 10px; align-items: start;">
+                <span style="font-size: 1.2rem;">🔄</span>
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600;">Spaced Repetition</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Review yesterday's topics today for better retention</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: start;">
+                <span style="font-size: 1.2rem;">🍅</span>
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600;">Pomodoro Method</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Study 25 min, break 5 min — your brain needs it!</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: start;">
+                <span style="font-size: 1.2rem;">📖</span>
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600;">Active Recall</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Close the book and write down what you remember</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: start;">
+                <span style="font-size: 1.2rem;">😴</span>
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 600;">Sleep Well</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">7-8 hours of sleep consolidates memory</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ RESULT ANALYZER ═══════ -->
+      <div class="page-section" id="section-analyzer">
+        <div class="glass-card">
+          <div class="card-title">📝 Enter Your Exam Results</div>
+          <div class="card-subtitle">Enter marks for each subject (out of 100)</div>
+
+          <div class="form-group" style="max-width: 300px; margin-bottom: 20px;">
+            <label>Exam Name</label>
+            <input type="text" id="examName" placeholder="e.g., HSC Test Exam 2026" value="HSC Test Exam">
+          </div>
+
+          <div class="subject-input-grid" id="subjectInputGrid">
+            <!-- Dynamically populated -->
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 16px;">
+            <button class="btn btn-primary" style="width: auto; padding: 12px 32px;" onclick="App.saveResults()">
+              💾 Save Results
+            </button>
+            <button class="btn btn-secondary" onclick="App.navigate('weakTopics')">
+              🎯 View Weak Topics
+            </button>
+          </div>
+        </div>
+
+        <!-- GPA Display -->
+        <div class="gpa-display">
+          <div class="gpa-label">Your GPA (BD System)</div>
+          <div class="gpa-value" id="gpaValue">0.00</div>
+          <div class="gpa-grade" id="gpaGrade">Enter your marks above</div>
+        </div>
+      </div>
+
+      <!-- ═══════ WEAK TOPICS ═══════ -->
+      <div class="page-section" id="section-weakTopics">
+        <div class="content-grid">
+          <div class="glass-card">
+            <div class="card-title">📊 Subject Performance</div>
+            <div class="card-subtitle">Your marks breakdown by subject</div>
+            <div id="weaknessChart">
+              <div class="empty-state">
+                <div class="empty-icon">📊</div>
+                <h3>No Results Yet</h3>
+                <p>Enter your exam results first to see the analysis.</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-title">🎯 Weak Areas to Focus</div>
+            <div class="card-subtitle">Subjects that need the most attention</div>
+            <div id="weaknessList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ STUDY PLANNER ═══════ -->
+      <div class="page-section" id="section-routine">
+        <div class="glass-card">
+          <div class="flex-between mb-4" style="margin-bottom: 16px;">
+            <div>
+              <div class="card-title">📅 AI Study Routine</div>
+              <div class="card-subtitle">Personalized weekly schedule based on your weaknesses & exam dates</div>
+            </div>
+            <button class="btn btn-primary" style="width: auto; padding: 10px 24px;" onclick="App.generateRoutine()">
+              ⚡ Generate Smart Routine
+            </button>
+          </div>
+          <div id="routineContent">
+            <div class="empty-state">
+              <div class="empty-icon">📅</div>
+              <h3>No Study Plan Yet</h3>
+              <p>Click "Generate Smart Routine" to create your personalized study schedule based on your weak topics and exam dates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ EXAM PRIORITY ═══════ -->
+      <div class="page-section" id="section-priority">
+        <div class="glass-card">
+          <div class="card-title">⏰ Add Upcoming Exam</div>
+          <div class="card-subtitle">Enter your exam dates to get priority recommendations</div>
+          <div class="exam-form">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="examSubject" placeholder="e.g., Physics">
+            </div>
+            <div class="form-group">
+              <label>Exam Date</label>
+              <input type="date" id="examDate">
+            </div>
+            <div class="form-group">
+              <label>Weightage (%)</label>
+              <select id="examWeightage">
+                <option value="30">30%</option>
+                <option value="50" selected>50%</option>
+                <option value="70">70%</option>
+                <option value="100">100%</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" style="width: auto; padding: 10px 20px; height: fit-content;" onclick="App.addExam()">
+              ➕ Add
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-title">🏆 Priority Ranking</div>
+          <div class="card-subtitle">AI-sorted by urgency: (Weightage × Weakness) / Days Remaining</div>
+          <div id="priorityList">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <h3>No Upcoming Exams</h3>
+              <p>Add your exam dates above to get AI-powered priority suggestions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ MEMORY LAB ═══════ -->
+      <div class="page-section" id="section-memory">
+        <div class="glass-card">
+          <div class="card-title">🧠 Memory Techniques</div>
+          <div class="card-subtitle">AI-recommended study methods based on your weak subjects</div>
+          <div id="memoryTechniques"></div>
+        </div>
+
+        <div id="srsSchedule"></div>
+      </div>
+
+      <!-- ═══════ AI MATERIAL ANALYZER ═══════ -->
+      <div class="page-section" id="section-aiAnalyzer">
+        <div class="glass-card">
+          <div class="card-title">🤖 AI Study Material Analyzer</div>
+          <div class="card-subtitle">Upload study materials or paste notes — Gemini AI will extract key topics, importance levels, and study insights</div>
+          
+          <div class="form-row" style="margin-bottom:16px;">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="materialSubject" placeholder="e.g., Physics, Chemistry">
+            </div>
+          </div>
+
+          <!-- File Upload Zone -->
+          <div class="form-group">
+            <label>Upload Study Material</label>
+            <div class="file-upload-zone" id="fileUploadZone" ondrop="MaterialAnalyzer.handleDrop(event)" ondragover="MaterialAnalyzer.handleDragOver(event)" ondragleave="MaterialAnalyzer.handleDragLeave(event)">
+              <input type="file" id="materialFile" accept=".txt,.pdf,.doc,.docx,.md,.png,.jpg,.jpeg,.webp" onchange="MaterialAnalyzer.handleFileSelect(event)" style="display:none;">
+              <div class="file-upload-icon">📂</div>
+              <div class="file-upload-text">Drag & drop your file here or <span class="file-upload-link" onclick="document.getElementById('materialFile').click()">browse files</span></div>
+              <div class="file-upload-formats">
+                <span class="file-format-chip">PDF</span>
+                <span class="file-format-chip">TXT</span>
+                <span class="file-format-chip">DOC</span>
+                <span class="file-format-chip">DOCX</span>
+                <span class="file-format-chip">MD</span>
+                <span class="file-format-chip">PNG/JPG</span>
+              </div>
+            </div>
+            <div id="filePreview" style="display:none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Or Paste Notes Directly</label>
+            <textarea id="materialText" class="material-textarea" rows="6" placeholder="Paste your lecture notes, textbook content, or study material here..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" style="width:auto;padding:12px 32px;" id="analyzeBtn" onclick="MaterialAnalyzer.analyze()">
+            🤖 Analyze with AI
+          </button>
+        </div>
+
+        <div id="analysisResults">
+          <div class="empty-state">
+            <div class="empty-icon">🤖</div>
+            <h3>No Analysis Yet</h3>
+            <p>Paste your study notes above and click "Analyze with AI" to extract key topics and insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ MOCK EXAM ═══════ -->
+      <div class="page-section" id="section-mockExam">
+        <div class="glass-card">
+          <div class="flex-between" style="margin-bottom:16px;">
+            <div>
+              <div class="card-title">📋 AI Mock Exam Generator</div>
+              <div class="card-subtitle">Generate practice questions powered by Gemini AI</div>
+            </div>
+            <button class="btn btn-primary" style="width:auto;padding:10px 24px;" id="generateExamBtn" onclick="MockExam.generate()">
+              ⚡ Generate Questions
+            </button>
+          </div>
+          <div class="exam-form" style="grid-template-columns:1fr auto auto;">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="mockExamSubject" placeholder="e.g., Physics">
+            </div>
+            <div class="form-group">
+              <label>Difficulty</label>
+              <select id="mockExamDifficulty">
+                <option value="mixed">Mixed</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Questions</label>
+              <select id="mockExamCount">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="mockExamContent">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No Mock Exam Yet</h3>
+            <p>Select a subject and click "Generate Questions" to create an AI-powered practice exam.</p>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top:20px;">
+          <div class="card-title">📊 Exam History</div>
+          <div class="card-subtitle">Your recent mock exam scores</div>
+          <div id="examHistory">
+            <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding:16px;">No exam history yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ SETTINGS ═══════ -->
+      <div class="page-section" id="section-settings">
+        <div class="glass-card">
+          <div class="card-title">🔑 Gemini AI API Key</div>
+          <div class="card-subtitle">Required for AI Analyzer and Mock Exam features. Get a free key from <a href="https://aistudio.google.com" target="_blank" style="color:var(--emerald);">aistudio.google.com</a></div>
+          
+          <div class="form-group" style="margin-top:16px;max-width:600px;">
+            <label>API Key</label>
+            <input type="password" id="settingsAPIKey" placeholder="AIzaSy...">
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" style="width:auto;padding:10px 24px;" onclick="Settings.saveAPIKey()">
+              💾 Save Key
+            </button>
+            <button class="btn btn-secondary" style="padding:10px 24px;" id="testKeyBtn" onclick="Settings.testAPIKey()">
+              🧪 Test Key
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-title">🗑️ Data Management</div>
+          <div class="card-subtitle">Manage your stored data</div>
+          <button class="btn btn-danger btn-sm" style="margin-top:12px;" onclick="Settings.clearAllData()">
+            🗑️ Clear All Data
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/routine.js"></script>
+<script src="js/priority.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/mock-exam.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
