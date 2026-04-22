@@ -1,21 +1,34 @@
-node_modules
-.env
-.DS_Store
-dist
-build
-.next
-.vite
-.claude
-venv
-__pycache__
+# Python
+__pycache__/
 *.pyc
 *.pyo
 *.pyd
-.db
-backend/node_modules
-frontend/node_modules
-mern-exam-analyzer/backend/node_modules
-mern-exam-analyzer/frontend/node_modules
-exam_analyzer/frontend/node_modules
-exam_analyzer/backend/node_modules
-exam_analyzer/venv
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Node / frontend
+node_modules/
+dist/
+build/
+
+# IDE / AI tools
+.vscode/
+.idea/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
